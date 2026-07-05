@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Document Repository</title>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      background: #eef2f3;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #444;
+    }
+    .upload-box {
+      text-align: center;
+      margin: 20px 0;
+    }
+    input[type="file"] {
+      margin: 10px;
+    }
+    button {
+      padding: 8px 15px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .file-card {
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 200px;
+      text-align: center;
+    }
+    .file-card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+    .delete-btn {
+      background: #dc3545;
+      margin-top: 5px;
+    }
+    .delete-btn:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Document Repository</h1>
+
+  <div class="upload-box">
+    <input type="file" id="fileInput">
+    <button onclick="uploadFile()">Upload File</button>
+  </div>
+
+  <div class="file-list" id="fileList"></div>
+
+  <script>
+    function uploadFile() {
+      const input = document.getElementById('fileInput');
+      const list = document.getElementById('fileList');
+
+      if (input.files.length > 0) {
+        const fileName = input.files[0].name;
+
+        const card = document.createElement('div');
+        card.className = 'file-card';
+
+        const fileText = document.createElement('p');
+        fileText.textContent = fileName;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.onclick = () => card.remove();
+
+        card.appendChild(fileText);
+        card.appendChild(deleteBtn);
+        list.appendChild(card);
+
+        input.value = ""; // reset file input
+      } else {
+        alert("Please choose a file first!");
+      }
+    }
+  </script>
+
+</body>
+</html>
